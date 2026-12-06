@@ -1,10 +1,9 @@
 import { useState } from "react";
 import {
-  AppWindow, Blocks, Box, Brush, ChevronDown, ChevronRight, CircleHelp,
-  Command, Compass, Download, FolderOpen, Gauge, Github, Grid2X2, HardDrive,
-  LayoutDashboard, LockKeyhole, Monitor, Package, Palette, Plus, Search,
-  Settings, ShieldCheck, Sparkles, Store, Terminal, WandSparkles, Window,
-  Zap
+  AppWindow, Blocks, ChevronDown, ChevronRight, CircleHelp, Command,
+  Compass, FolderOpen, Github, Grid2X2, HardDrive, LayoutDashboard,
+  LockKeyhole, Monitor, Package, Palette, Search, Settings, ShieldCheck,
+  Sparkles, Store, Terminal, WandSparkles, Zap
 } from "lucide-react";
 
 type Section = {
