@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { getCatalogProjects, type CatalogCategory } from "./data/catalog";
+import { useEffect, useState } from "react";
+import { catalogProjects, type CatalogCategory } from "./data/catalog";
+import { loadCatalog } from "./lib/catalog-service";
 import {
   AppWindow, Blocks, ChevronDown, ChevronRight, CircleHelp, Command, ExternalLink,
   Compass, FolderOpen, Github, Grid2X2, HardDrive, LayoutDashboard,
@@ -34,14 +35,26 @@ const featured = [
 function App() {
   const [active, setActive] = useState("overview");
   const [query, setQuery] = useState("");
+  const [catalog, setCatalog] = useState(catalogProjects);
+  const [catalogSource, setCatalogSource] = useState<"remote" | "bundled">("bundled");
   const [collapsed, setCollapsed] = useState<string[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    loadCatalog().then((result) => {
+      if (!active) return;
+      setCatalog(result.projects);
+      setCatalogSource(result.source);
+    });
+    return () => { active = false; };
+  }, []);
   const current = sections.find((item) => item.id === active) ?? sections[0];
   const catalogCategory: CatalogCategory | null =
     active === "environments" ? "desktop-environments" :
     active === "windows" ? "window-managers" :
     active === "widgets" ? "widgets-bars" :
     active === "themes" ? "themes-extensions" : null;
-  const catalogItems = catalogCategory ? getCatalogProjects(catalogCategory) : [];
+  const catalogItems = catalogCategory ? catalog.filter((project) => project.category === catalogCategory) : [];
   const filtered = sections.filter((item) => item.label.toLowerCase().includes(query.toLowerCase()));
 
   const toggleGroup = (group: string) => setCollapsed((old) =>
@@ -89,7 +102,7 @@ function App() {
             <div className="bottom-grid"><div className="info-card"><div className="info-icon"><ShieldCheck size={19} /></div><div><h3>Designed with trust in mind</h3><p>CoreLauncher aims to make every system change understandable, permission-based and reversible.</p></div><span className="learn-link">Our principles <ChevronRight size={14} /></span></div><div className="info-card compact"><div className="info-icon muted"><Compass size={19} /></div><div><h3>Made for creators, too</h3><p>A home for independent desktop developers and their work.</p></div></div></div>
           </> : <>
             <div className="page-title-row"><div><div className="eyebrow">CORELAUNCHER / {current.group.toUpperCase()}</div><h1>{current.label}</h1><p className="page-lead">{current.description}</p></div><span className="status-chip">{current.status}</span></div>
-            {active === "settings" ? <div className="settings-panel"><div className="settings-row"><div className="settings-symbol"><HardDrive size={19} /></div><div><strong>Application</strong><span>CoreLauncher desktop preview</span></div><span className="setting-value">v0.1.0</span></div><div className="settings-row"><div className="settings-symbol"><LockKeyhole size={19} /></div><div><strong>System access</strong><span>No system changes are performed in this preview.</span></div><span className="setting-value safe">Protected</span></div><div className="settings-row"><div className="settings-symbol"><Package size={19} /></div><div><strong>Package integrations</strong><span>WinGet, Scoop and Chocolatey adapters are not connected yet.</span></div><span className="setting-value">Not connected</span></div></div> : catalogCategory ? <div className="catalog-grid">
+            {active === "settings" ? <div className="settings-panel"><div className="settings-row"><div className="settings-symbol"><HardDrive size={19} /></div><div><strong>Application</strong><span>CoreLauncher desktop preview</span></div><span className="setting-value">v0.1.0</span></div><div className="settings-row"><div className="settings-symbol"><LockKeyhole size={19} /></div><div><strong>System access</strong><span>No system changes are performed in this preview.</span></div><span className="setting-value safe">Protected</span></div><div className="settings-row"><div className="settings-symbol"><Package size={19} /></div><div><strong>Package integrations</strong><span>WinGet, Scoop and Chocolatey adapters are not connected yet.</span></div><span className="setting-value">Not connected</span></div></div> : catalogCategory ? <><div className="catalog-source-note"><span className={catalogSource === "remote" ? "source-dot online" : "source-dot"} />{catalogSource === "remote" ? "Community registry · live from GitHub" : "Bundled catalogue · offline fallback"}</div><div className="catalog-grid">
               {catalogItems.length ? catalogItems.map((project) => <article className="catalog-card" key={project.id}>
                 <div className="catalog-card-top"><span className="catalog-category">{project.category.replaceAll("-", " ")}</span><span className="catalog-license">{project.license}</span></div>
                 <h2>{project.name}</h2><p className="catalog-summary">{project.summary}</p><p className="catalog-description">{project.description}</p>
@@ -98,7 +111,7 @@ function App() {
                 <div className="catalog-install-note">{project.installMethod}</div>
                 <a className="catalog-link" href={project.repository} target="_blank" rel="noreferrer">View official project <ExternalLink size={14} /></a>
               </article>) : <div className="catalog-empty"><h2>No projects listed here yet</h2><p>The catalogue is ready for more verified community submissions.</p></div>}
-            </div> : <div className="empty-state"><div className="empty-illustration"><FolderOpen size={31} /></div><h2>{active === "environments" || active === "windows" || active === "widgets" || active === "themes" ? "The community catalogue is next." : "This area is being built."}</h2><p>{active === "environments" || active === "windows" || active === "widgets" || active === "themes" ? "This section is ready for catalogue integration. No placeholder downloads or unverified packages are shown." : "The navigation and page foundation are in place. This feature will be added in a future milestone."}</p><div className="empty-actions"><button className="primary-button" onClick={() => setActive("overview")}>Back to overview <ChevronRight size={16} /></button><span><ShieldCheck size={14} /> No scripts run. No system settings changed.</span></div></div>}
+            </div></> : <div className="empty-state"><div className="empty-illustration"><FolderOpen size={31} /></div><h2>{active === "environments" || active === "windows" || active === "widgets" || active === "themes" ? "The community catalogue is next." : "This area is being built."}</h2><p>{active === "environments" || active === "windows" || active === "widgets" || active === "themes" ? "This section is ready for catalogue integration. No placeholder downloads or unverified packages are shown." : "The navigation and page foundation are in place. This feature will be added in a future milestone."}</p><div className="empty-actions"><button className="primary-button" onClick={() => setActive("overview")}>Back to overview <ChevronRight size={16} /></button><span><ShieldCheck size={14} /> No scripts run. No system settings changed.</span></div></div>}
           </>}
           <footer className="footer"><span>CoreLauncher <b>·</b> Open desktop, open possibilities.</span><span>Early preview <b>·</b> Built for Windows</span></footer>
         </div>
