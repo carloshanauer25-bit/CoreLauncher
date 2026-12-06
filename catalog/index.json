@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "catalogue": "CoreLauncher community seed catalogue",
+  "projects": [
+    {
+      "id": "glazewm",
+      "name": "GlazeWM",
+      "category": "window-managers",
+      "publisher": "glzr-io",
+      "repository": "https://github.com/glzr-io/glazewm",
+      "license": "GPL-3.0",
+      "platforms": ["Windows"],
+      "summary": "A tiling window manager for Windows inspired by i3.",
+      "attribution": "Project and source code remain the property of glzr-io and its contributors."
+    },
+    {
+      "id": "umbra",
+      "name": "Umbra",
+      "category": "desktop-environments",
+      "publisher": "t0xiclibre-gif",
+      "repository": "https://github.com/t0xiclibre-gif/umbra",
+      "license": "MIT",
+      "platforms": ["Windows 10", "Windows 11"],
+      "summary": "A Mac-inspired Windows desktop shell.",
+      "attribution": "Project and source code remain the property of t0xiclibre-gif and its contributors."
+    }
+  ]
+}
