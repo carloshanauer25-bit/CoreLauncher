@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "glazewm",
+      "name": "GlazeWM",
+      "category": "window-managers",
+      "summary": "A tiling window manager for Windows inspired by i3.",
+      "description": "Keyboard-driven window layouts, multi-monitor support, YAML configuration and optional Zebar integration.",
+      "publisher": "glzr-io",
+      "repository": "https://github.com/glzr-io/glazewm",
+      "license": "GPL-3.0",
+      "platform": ["Windows"],
+      "installMethod": "Official releases and package managers (WinGet, Chocolatey, Scoop). CoreLauncher does not install it yet.",
+      "tags": ["tiling", "keyboard-driven", "multi-monitor"],
+      "featured": true
+    },
+    {
+      "id": "umbra",
+      "name": "Umbra",
+      "category": "desktop-environments",
+      "summary": "A calm, dark, Mac-inspired desktop shell for Windows.",
+      "description": "An overlay shell with a dock, top bar, launcher, widgets, terminal and lock screen. It does not replace Explorer or patch system files.",
+      "publisher": "t0xiclibre-gif",
+      "repository": "https://github.com/t0xiclibre-gif/umbra",
+      "license": "MIT",
+      "platform": ["Windows 10", "Windows 11"],
+      "installMethod": "Source installation documented upstream. CoreLauncher does not install it yet.",
+      "tags": ["desktop-shell", "dock", "widgets"],
+      "featured": true
+    }
+  ]
+}
